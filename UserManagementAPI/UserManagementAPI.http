@@ -1,0 +1,71 @@
+@UserManagementAPI_HostAddress = http://localhost:5257
+
+# After running the login request below, copy the token value into @token
+@token = YOUR_JWT_TOKEN_HERE
+
+### 1. Login - obtain JWT token
+POST {{UserManagementAPI_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "password"
+}
+
+### 2. GET all users
+GET {{UserManagementAPI_HostAddress}}/api/users
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### 3. POST - create a new user
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Alice Smith",
+  "email": "alice@example.com"
+}
+
+### 4. GET user by ID
+GET {{UserManagementAPI_HostAddress}}/api/users/1
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### 5. PUT - update user by ID
+PUT {{UserManagementAPI_HostAddress}}/api/users/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Alice Johnson",
+  "email": "alice.johnson@example.com"
+}
+
+### 6. DELETE user by ID
+DELETE {{UserManagementAPI_HostAddress}}/api/users/1
+Authorization: Bearer {{token}}
+
+### 7. GET non-existent user (expect 404)
+GET {{UserManagementAPI_HostAddress}}/api/users/999
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### 8. POST - invalid user (empty name, bad email) (expect 400)
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "",
+  "email": "not-an-email"
+}
+
+### 9. GET without token (expect 401)
+GET {{UserManagementAPI_HostAddress}}/api/users
+Accept: application/json
+
+### 10. GET with invalid ID (expect 400)
+GET {{UserManagementAPI_HostAddress}}/api/users/0
+Accept: application/json
+Authorization: Bearer {{token}}
